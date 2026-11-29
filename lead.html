@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chì (Lead - Pb) | Nguyên Tố Hóa Học Số 82</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        amber: {
+                            450: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Thanh điều hướng (Navbar) -->
+    <header class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Ký hiệu nguyên tố -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-700 to-slate-800 border border-amber-500/50 flex flex-col items-center justify-center shadow-lg group-hover:border-amber-400 transition-colors">
+                        <span class="text-[10px] font-mono leading-none text-amber-400">82</span>
+                        <span class="text-base font-bold leading-tight text-white">Pb</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-white block leading-none">PLUMBUM</span>
+                        <span class="text-xs text-slate-400 font-medium">Nguyên tố Chì (Lead)</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#tong-quan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-amber-400 hover:bg-slate-900 transition-all">Tổng quan</a>
+                    <a href="#cau-truc" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-amber-400 hover:bg-slate-900 transition-all">Cấu trúc nguyên tử</a>
+                    <a href="#tinh-chat" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-amber-400 hover:bg-slate-900 transition-all">Tính chất</a>
+                    <a href="#ung-dung" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-amber-400 hover:bg-slate-900 transition-all">Ứng dụng</a>
+                    <a href="#an-toan" class="px-3 py-2 rounded-lg text-sm font-medium text-red-400 hover:text-red-300 hover:bg-red-950/40 transition-all flex items-center gap-1.5">
+                        <i data-lucide="alert-triangle" class="w-4 h-4"></i> Độc tính & An toàn
+                    </a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Mở menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#tong-quan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">1. Tổng quan & Thông số</a>
+            <a href="#cau-truc" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">2. Cấu trúc nguyên tử 2D</a>
+            <a href="#tinh-chat" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">3. Tính chất lý - hóa</a>
+            <a href="#ung-dung" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">4. Ứng dụng công nghiệp</a>
+            <a href="#an-toan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-red-400 hover:bg-red-950/50">5. Độc tính & Phòng ngừa</a>
+        </div>
+    </header>
+
+    <!-- Hero Section & Mục 1: Tổng quan & Bảng thông số -->
+    <section id="tong-quan" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Hiệu ứng nền ánh kim loại -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-800/40 via-slate-950 to-slate-950 -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Cột trái: Giới thiệu tổng quan -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        Kim loại hậu chuyển tiếp • Nhóm 14 (IVA)
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Chì <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-300 via-slate-400 to-amber-400">(Lead - Pb)</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Chì</strong> (tên Latinh: <em class="text-amber-300">Plumbum</em>) là một nguyên tố hóa học có số hiệu nguyên tử <strong class="text-amber-400 font-mono">82</strong>. Đây là một kim loại nặng, mềm, dễ uốn, có tỷ trọng cao hơn hầu hết các vật liệu thông thường. Khi mới cắt, chì có màu trắng xanh sáng bóng nhưng nhanh chóng xỉn màu thành xám mờ khi tiếp xúc với không khí.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Là nguyên tố bền vững có số hiệu nguyên tử cao nhất (đồng vị bền nặng nhất là <sup>208</sup>Pb), chì đóng vai trò quan trọng từ thời La Mã cổ đại cho đến nền công nghiệp hiện đại như chế tạo ắc quy, hợp kim hàn và vật liệu che chắn bức xạ hạt nhân.
+                    </p>
+
+                    <!-- Các thẻ nổi bật nhanh -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+                            <div class="text-xs text-slate-400 mb-1">Cấu hình electron</div>
+                            <div class="font-mono text-xs sm:text-sm font-semibold text-amber-400">[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²</div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+                            <div class="text-xs text-slate-400 mb-1">Số oxi hóa phổ biến</div>
+                            <div class="font-mono text-sm sm:text-base font-semibold text-white">+2, +4</div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+                            <div class="text-xs text-slate-400 mb-1">Cấu trúc tinh thể</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-200">Lập phương tâm diện (FCC)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ô nguyên tố chuẩn & Bảng thông số -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-b from-slate-900 to-slate-900/95 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                        <!-- Trang trí góc -->
+                        <div class="absolute -top-12 -right-12 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl"></div>
+                        
+                        <!-- Thẻ Ô Nguyên Tố Hóa Học -->
+                        <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-2xl p-5 mb-6">
+                            <div>
+                                <span class="text-sm font-mono font-bold text-amber-400 block">82</span>
+                                <span class="text-5xl sm:text-6xl font-black tracking-tighter text-white block my-1">Pb</span>
+                                <span class="text-sm font-semibold text-slate-300">Chì (Lead)</span>
+                            </div>
+                            <div class="text-right space-y-1 font-mono text-xs sm:text-sm text-slate-400">
+                                <div class="text-lg sm:text-xl font-bold text-white">207.2 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div>18</div>
+                                <div class="text-amber-400 font-bold">4</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng thông số kỹ thuật chi tiết -->
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+                            <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-400"></i>
+                            Thông số nguyên tố chuẩn
+                        </h3>
+                        
+                        <div class="divide-y divide-slate-800/80 text-sm">
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Ký hiệu hóa học</span>
+                                <span class="font-mono font-bold text-white">Pb (Plumbum)</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Số hiệu nguyên tử (Z)</span>
+                                <span class="font-mono font-bold text-amber-400">82</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nguyên tử khối tiêu chuẩn</span>
+                                <span class="font-mono font-semibold text-white">207.2 g/mol</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Vị trí bảng tuần hoàn</span>
+                                <span class="font-semibold text-slate-200">Nhóm 14 • Chu kỳ 6 • Khối p</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Trạng thái ở 20°C</span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span> Rắn (Kim loại nặng)
+                                </span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Mật độ (Khối lượng riêng)</span>
+                                <span class="font-mono font-semibold text-white">11.34 g/cm³</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nhiệt độ nóng chảy</span>
+                                <span class="font-mono font-semibold text-amber-400">327.5 °C (600.65 K)</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nhiệt độ sôi</span>
+                                <span class="font-mono font-semibold text-amber-400">1749 °C (2022 K)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mục 2: Mô hình cấu trúc nguyên tử 2D/Canvas tương tác -->
+    <section id="cau-truc" class="py-16 bg-slate-900/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-amber-400 font-mono text-xs font-bold uppercase tracking-widest">Mô phỏng trực quan 2D</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Cấu Trúc Nguyên Tử Chì (<sup>207</sup>Pb)</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô hình Bohr 2D tương tác thể hiện <strong class="text-white">82 electron</strong> phân bố trên <strong class="text-amber-400">6 lớp vỏ (2, 8, 18, 32, 18, 4)</strong> chuyển động quanh hạt nhân gồm <strong class="text-red-400">82 proton</strong> và <strong class="text-slate-300">125 neutron</strong>. Chạm hoặc di chuột vào các lớp vỏ để kiểm tra chi tiết.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas mô phỏng nguyên tử -->
+                <div class="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="canvas-wrapper" class="w-full aspect-square max-w-[540px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+                        
+                        <!-- Nhãn thông tin lớp đang chọn trên góc Canvas -->
+                        <div id="shell-tooltip" class="absolute top-3 left-3 bg-slate-900/90 backdrop-blur border border-slate-700 rounded-xl px-3.5 py-2 text-xs pointer-events-none transition-opacity">
+                            <div class="font-bold text-amber-400" id="tooltip-title">Toàn bộ nguyên tử Pb (Z = 82)</div>
+                            <div class="text-slate-300 mt-0.5" id="tooltip-desc">6 lớp electron: K(2), L(8), M(18), N(32), O(18), P(4)</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển mô phỏng -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button id="toggleAnimBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="pause" id="playPauseIcon" class="w-4 h-4"></i>
+                                <span id="playPauseText">Tạm dừng</span>
+                            </button>
+                            <button id="resetShellBtn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm transition-colors">
+                                Tất cả lớp
+                            </button>
+                        </div>
+
+                        <!-- Điều chỉnh tốc độ -->
+                        <div class="flex items-center gap-2.5 text-xs text-slate-400">
+                            <label for="speedRange" class="font-medium">Tốc độ quay:</label>
+                            <input id="speedRange" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-24 sm:w-28 accent-amber-500 cursor-pointer">
+                            <span id="speedValue" class="font-mono text-amber-400 w-8">1.0x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng phân bố lớp vỏ Electron tương tác -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-gradient-to-r from-red-500 to-amber-500"></span>
+                            Thành phần Hạt nhân (Đồng vị <sup>207</sup>Pb)
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-900 rounded-xl p-3 border border-red-500/20">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div class="text-2xl font-mono font-bold text-red-400 mt-0.5">82</div>
+                                <div class="text-[11px] text-slate-500">Điện tích hạt nhân +82</div>
+                            </div>
+                            <div class="bg-slate-900 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div class="text-2xl font-mono font-bold text-slate-200 mt-0.5">125</div>
+                                <div class="text-[11px] text-slate-500">Không mang điện</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 6 lớp Electron có thể bấm để làm nổi bật -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">Phân bố 6 lớp Electron</h3>
+                            <span class="text-xs text-slate-400">Nhấn chọn lớp để soi</span>
+                        </div>
+                        <div id="shell-list" class="space-y-2">
+                            <!-- Được render tự động bằng JS để đồng bộ với Canvas -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mục 3: Tính chất vật lý và hóa học nổi bật -->
+    <section id="tinh-chat" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amber-400 font-mono text-xs font-bold uppercase tracking-widest">Đặc trưng khoa học</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất Vật Lý & Hóa Học</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Sự kết hợp giữa khối lượng nguyên tử lớn và hiệu ứng cặp trơ (inert pair effect) của lớp vỏ 6s² tạo nên những tính chất độc đáo cho Chì.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Cột Tính chất vật lý -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 hover:border-slate-700 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 mb-5">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Tính Chất Vật Lý</h3>
+                    <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Tỷ trọng rất cao (11.34 g/cm³):</strong> Nặng hơn sắt (7.87 g/cm³) và đồng (8.96 g/cm³), giúp chì có khả năng hấp thụ sóng âm, rung động cơ học và tia bức xạ ion hóa cực kỳ hiệu quả.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Mềm và dễ gia công:</strong> Độ cứng Mohs chỉ đạt <span class="font-mono text-amber-300">1.5</span> (có thể dùng móng tay vạch xước). Rất dễ cán mỏng, uốn cong và đúc khuôn mà không bị gãy giòn.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Nhiệt độ nóng chảy thấp (327.5 °C):</strong> Dễ dàng nấu chảy bằng nguồn nhiệt thông thường, rất thuận lợi cho luyện kim và chế tạo hợp kim hàn.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Dẫn điện & dẫn nhiệt kém:</strong> Độ dẫn điện của chì chỉ bằng khoảng 7–8% so với bạc và đồng; chuyển sang trạng thái siêu dẫn ở nhiệt độ 7.19 K (-265.96 °C).
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột Tính chất hóa học -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 hover:border-slate-700 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 mb-5">
+                        <i data-lucide="flask-conical" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Tính Chất Hóa Học</h3>
+                    <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Lớp màng thụ động chống ăn mòn:</strong> Trong không khí ẩm, bề mặt chì tạo thành lớp màng mỏng gồm oxit chì (PbO) và cacbonat bazơ bền vững, bảo vệ phần kim loại bên trong khỏi tiếp tục bị oxi hóa.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Tính lưỡng tính & trạng thái oxi hóa +2, +4:</strong> Do hiệu ứng cặp trơ, trạng thái <span class="font-mono text-amber-300">Pb(II)</span> bền vững hơn trong hợp chất vô cơ, còn <span class="font-mono text-amber-300">Pb(IV)</span> (như PbO₂) là chất oxi hóa mạnh.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Kháng axit sunfuric và axit clohiđric loãng:</strong> Chì hầu như không tan trong H₂SO₄ (&lt;80%) và HCl nguội do tạo lớp muối kết tủa không tan (PbSO₄, PbCl₂) bám chặt trên bề mặt.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="text-white">Phản ứng với axit có tính oxi hóa & kiềm đặc:</strong> Tan tốt trong axit nitric (HNO₃) và axit axetic (CH₃COOH) có mặt oxi tạo muối chì(II) tan được.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mục 4: Ứng dụng trong công nghiệp -->
+    <section id="ung-dung" class="py-16 bg-slate-900/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-amber-400 font-mono text-xs font-bold uppercase tracking-widest">Giá trị thực tiễn</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Ứng Dụng Trong Công Nghiệp</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Hơn 85% sản lượng chì tinh luyện toàn cầu hiện nay được dùng cho ngành sản xuất pin ắc quy và vật liệu kỹ thuật chuyên dụng.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Thẻ ứng dụng 1 -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                            <i data-lucide="battery-charging" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400">~85% sản lượng</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Ắc quy Chì - Axit</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Sử dụng các bản cực chì xốp (Pb) và chì đioxit (PbO₂) nhúng trong dung dịch H₂SO₄. Đây là nguồn điện khởi động không thể thiếu cho ô tô, xe máy, hệ thống lưu điện UPS và trạm viễn thông nhờ khả năng tái chế lên tới 99%.
+                    </p>
+                </div>
+
+                <!-- Thẻ ứng dụng 2 -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500">Y tế & Hạt nhân</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Tấm chắn bức xạ</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Nhờ mật độ nguyên tử dày đặc và số hiệu nguyên tử cao, chì hấp thụ hiệu quả tia X và tia Gamma. Dùng làm áo giáp chì, kính chì tại phòng chụp X-quang bệnh viện, phòng thí nghiệm và lò phản ứng hạt nhân.
+                    </p>
+                </div>
+
+                <!-- Thẻ ứng dụng 3 -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500">Luyện kim</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Hợp kim kỹ thuật & Hàn</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Kết hợp với thiếc (Sn) tạo thiếc hàn điểm nóng chảy thấp trong kỹ thuật điện; hợp kim với antimon (Sb) để tăng độ cứng cho đạn dược, ổ trục chịu ma sát (hợp kim Babbitt) và chữ in kim loại.
+                    </p>
+                </div>
+
+                <!-- Thẻ ứng dụng 4 -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                            <i data-lucide="cable" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500">Hạ tầng ngầm</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Vỏ bọc cáp & Chống ăn mòn</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Tính dẻo và khả năng chống ăn mòn trong môi trường nước mặn, hóa chất giúp chì được dùng làm lớp vỏ bảo vệ cáp điện ngầm dưới biển và lót bồn chứa axit trong công nghiệp hóa chất.
+                    </p>
+                </div>
+
+                <!-- Thẻ ứng dụng 5 -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500">Xây dựng & Cơ khí</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Giảm chấn & Đối trọng</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Tấm chì được chèn vào móng các tòa nhà cao tầng hoặc cầu đường để hấp thụ rung chấn động đất; làm vật đối trọng cân bằng bánh xe, sống thuyền buồm và thiết bị nâng hạ hạng nặng.
+                    </p>
+                </div>
+
+                <!-- Thẻ ứng dụng 6 -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-mono text-slate-500">Quang học</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Thủy tinh pha lê & Gốm đặc biệt</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Oxit chì (PbO) được thêm vào thủy tinh để tăng chiết suất ánh sáng, tạo độ lấp lánh cao cho pha lê quang học, thấu kính và ống chân không chắn tia bức xạ màn hình.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mục 5: Tác hại sức khỏe, độc tính của chì và biện pháp phòng ngừa -->
+    <section id="an-toan" class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Banner Cảnh báo y tế -->
+            <div class="bg-gradient-to-r from-red-950/60 via-slate-900 to-slate-900 border border-red-500/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-red-500/20">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                            <i data-lucide="skull" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-mono font-bold uppercase tracking-wider text-red-400">Cảnh báo độc chất học (WHO)</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Độc Tính Của Chì & Biện Pháp An Toàn</h2>
+                            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+                                Chì là kim loại nặng có độc tính tích lũy sinh học cao. Theo Tổ chức Y tế Thế giới (WHO), <strong class="text-red-300">không có ngưỡng phơi nhiễm chì nào trong máu được coi là an toàn tuyệt đối</strong>, đặc biệt nguy hiểm đối với trẻ em và phụ nữ mang thai.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nội dung 2 cột: Tác hại & Biện pháp phòng ngừa -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-8">
+                    <!-- Tác hại sức khỏe -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold text-red-300 flex items-center gap-2">
+                            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                            Cơ chế gây độc & Tác hại sức khỏe
+                        </h3>
+                        <p class="text-sm text-slate-400">
+                            Ion <span class="font-mono text-red-300">Pb²⁺</span> bắt chước các ion kim loại thiết yếu trong cơ thể như Canxi (<span class="font-mono">Ca²⁺</span>), Sắt (<span class="font-mono">Fe²⁺</span>) và Kẽm (<span class="font-mono">Zn²⁺</span>), làm rối loạn hoạt động của nhiều enzyme quan trọng:
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                                <div class="font-semibold text-white text-sm sm:text-base">1. Hệ thần kinh trung ương & ngoại biên</div>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-1">Vượt qua hàng rào máu não, gây suy giảm trí nhớ, giảm chỉ số IQ, rối loạn hành vi ở trẻ nhỏ; gây tê bì, yếu cơ và tổn thương thần kinh ở người lớn.</p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                                <div class="font-semibold text-white text-sm sm:text-base">2. Hệ tạo máu (Thiếu máu do chì)</div>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-1">Ức chế quá trình tổng hợp nhân Heme của Hemoglobin, dẫn đến thiếu máu nhược sắc, mệt mỏi kéo dài và suy giảm miễn dịch.</p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                                <div class="font-semibold text-white text-sm sm:text-base">3. Thận, Tim mạch & Hệ xương</div>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-1">Gây tổn thương ống thận mạn tính, tăng huyết áp và tích lũy lâu dài trong xương (thời gian bán thải trong xương lên tới 20–30 năm).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biện pháp phòng ngừa an toàn -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold text-emerald-400 flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            Biện pháp phòng ngừa & Kiểm soát an toàn
+                        </h3>
+                        <p class="text-sm text-slate-400">
+                            Chì xâm nhập vào cơ thể chủ yếu qua đường hô hấp (hít phải bụi, hơi chì) và đường tiêu hóa (nước uống, thực phẩm, tay bẩn):
+                        </p>
+
+                        <div class="space-y-3">
+                            <div class="bg-slate-950/80 border border-emerald-500/20 rounded-2xl p-4 flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">01</span>
+                                <div>
+                                    <div class="font-semibold text-white text-sm sm:text-base">Bảo hộ lao động nghiêm ngặt</div>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Sử dụng mặt nạ lọc bụi/khí độc đạt chuẩn (P100/FFP3), găng tay chuyên dụng, kính bảo hộ và hệ thống thông gió hút khí cục bộ tại xưởng tái chế ắc quy, hàn hoặc luyện kim.</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/20 rounded-2xl p-4 flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">02</span>
+                                <div>
+                                    <div class="font-semibold text-white text-sm sm:text-base">Vệ sinh cá nhân & Môi trường sống</div>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Rửa tay sạch bằng xà phòng trước khi ăn uống; tắm rửa và thay quần áo bảo hộ trước khi rời nơi làm việc để không mang bụi chì về nhà.</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/20 rounded-2xl p-4 flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">03</span>
+                                <div>
+                                    <div class="font-semibold text-white text-sm sm:text-base">Thay thế vật liệu & Thu gom đúng quy định</div>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Ưu tiên dùng sơn không chì, thiếc hàn không chì (RoHS), ống dẫn nước nhựa/đồng và thu gom ắc quy cũ tại các điểm xử lý chất thải nguy hại đạt chuẩn.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono font-bold text-amber-400 text-xs">82 Pb</span>
+                <span>Tài liệu khoa học trực quan về Nguyên tố Chì (Lead)</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Dữ liệu chuẩn hóa theo IUPAC & WHO • Thiết kế tương tác 2D HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & Mô phỏng nguyên tử 2D -->
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ==========================================
+        // MÔ PHỎNG CẤU TRÚC NGUYÊN TỬ CHÌ (Pb - 82)
+        // ==========================================
+        const canvas = document.getElementById('atomCanvas');
+        const ctx = canvas.getContext('2d');
+        const wrapper = document.getElementById('canvas-wrapper');
+
+        // Dữ liệu 6 lớp vỏ electron của Chì: 2, 8, 18, 32, 18, 4
+        const shellsData = [
+            { name: 'Lớp K (n=1)', electrons: 2,  subshells: '1s²',                 color: '#38bdf8', speed: 1.50 },
+            { name: 'Lớp L (n=2)', electrons: 8,  subshells: '2s² 2p⁶',             color: '#2dd4bf', speed: -1.15 },
+            { name: 'Lớp M (n=3)', electrons: 18, subshells: '3s² 3p⁶ 3d¹⁰',        color: '#a3e635', speed: 0.90 },
+            { name: 'Lớp N (n=4)', electrons: 32, subshells: '4s² 4p⁶ 4d¹⁰ 4f¹⁴',   color: '#facc15', speed: -0.70 },
+            { name: 'Lớp O (n=5)', electrons: 18, subshells: '5s² 5p⁶ 5d¹⁰',        color: '#fb923c', speed: 0.55 },
+            { name: 'Lớp P (n=6)', electrons: 4,  subshells: '6s² 6p² (Hóa trị)',   color: '#f59e0b', speed: -0.42 }
+        ];
+
+        let isPlaying = true;
+        let speedMultiplier = 1.0;
+        let selectedShellIndex = -1; // -1 nghĩa là hiển thị tất cả nổi bật đều
+        let lastTime = 0;
+        let angles = shellsData.map(() => Math.random() * Math.PI * 2);
+
+        // Tạo sẵn các hạt nucleon (proton & neutron) trong hạt nhân để vẽ ổn định
+        const nucleons = [];
+        const totalNucleons = 56; // Đại diện trực quan cho cụm 82p + 125n
+        for (let i = 0; i < totalNucleons; i++) {
+            const r = Math.sqrt(Math.random()) * 14;
+            const theta = Math.random() * Math.PI * 2;
+            nucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i % 2 === 0
+            });
+        }
+
+        // Render danh sách lớp vỏ bên phải
+        const shellListContainer = document.getElementById('shell-list');
+        const tooltipTitle = document.getElementById('tooltip-title');
+        const tooltipDesc = document.getElementById('tooltip-desc');
+
+        function renderShellButtons() {
+            shellListContainer.innerHTML = '';
+            shellsData.forEach((shell, idx) => {
+                const isSelected = selectedShellIndex === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+                    isSelected 
+                        ? 'bg-slate-800 border-amber-400 shadow-md' 
+                        : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
+                }`;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${shell.color}; box-shadow: 0 0 8px ${shell.color}"></span>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-white">${shell.name}</div>
+                            <div class="text-[11px] font-mono text-slate-400">${shell.subshells}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-mono text-sm font-bold px-2.5 py-0.5 rounded-lg bg-slate-950 text-amber-400 border border-slate-800">
+                            ${shell.electrons} e⁻
+                        </span>
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    selectShell(selectedShellIndex === idx ? -1 : idx);
+                });
+
+                shellListContainer.appendChild(btn);
+            });
+        }
+
+        function selectShell(idx) {
+            selectedShellIndex = idx;
+            renderShellButtons();
+            if (idx === -1) {
+                tooltipTitle.textContent = 'Toàn bộ nguyên tử Pb (Z = 82)';
+                tooltipDesc.textContent = '6 lớp electron: K(2), L(8), M(18), N(32), O(18), P(4)';
+            } else {
+                const s = shellsData[idx];
+                tooltipTitle.textContent = `${s.name} — ${s.electrons} Electron`;
+                tooltipDesc.textContent = `Phân lớp: ${s.subshells}`;
+            }
+        }
+
+        // Điều chỉnh kích thước Canvas tự động theo container (Responsive + Retina DPI)
+        function resizeCanvas() {
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // Vẽ nguyên tử mỗi khung hình
+        function drawAtom(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const dt = (timestamp - lastTime) / 1000;
+            lastTime = timestamp;
+
+            const width = wrapper.clientWidth;
+            const height = wrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 18;
+            const innerStart = Math.max(26, maxRadius * 0.16);
+            const ringStep = (maxRadius - innerStart) / (shellsData.length - 1);
+
+            // Xóa nền
+            ctx.clearRect(0, 0, width, height);
+
+            // Vẽ lưới tọa độ khoa học mờ phía sau
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(cx, 10);
+            ctx.lineTo(cx, height - 10);
+            ctx.moveTo(10, cy);
+            ctx.lineTo(width - 10, cy);
+            ctx.stroke();
+
+            // Cập nhật góc quay nếu đang chạy
+            if (isPlaying) {
+                shellsData.forEach((shell, i) => {
+                    angles[i] += shell.speed * speedMultiplier * dt;
+                });
+            }
+
+            // Vẽ 6 quỹ đạo và các electron
+            shellsData.forEach((shell, idx) => {
+                const radius = innerStart + idx * ringStep;
+                const isDimmed = selectedShellIndex !== -1 && selectedShellIndex !== idx;
+                const isHighlighted = selectedShellIndex === idx;
+
+                // Vẽ đường tròn quỹ đạo
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.strokeStyle = isHighlighted 
+                    ? shell.color 
+                    : (isDimmed ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.28)');
+                ctx.lineWidth = isHighlighted ? 2 : 1.1;
+                ctx.stroke();
+
+                // Vẽ các electron trên lớp
+                const count = shell.electrons;
+                const electronRadius = idx === 5 ? 4.2 : (count > 20 ? 2.6 : 3.2);
+
+                for (let e = 0; e < count; e++) {
+                    const theta = angles[idx] + (e * Math.PI * 2) / count;
+                    const ex = cx + Math.cos(theta) * radius;
+                    const ey = cy + Math.sin(theta) * radius;
+
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, isHighlighted ? electronRadius + 1 : electronRadius, 0, Math.PI * 2);
+                    ctx.fillStyle = isDimmed ? 'rgba(148, 163, 184, 0.25)' : shell.color;
+                    ctx.fill();
+
+                    // Hiệu ứng phát sáng nhẹ cho electron lớp ngoài cùng hoặc lớp đang chọn
+                    if (!isDimmed && (isHighlighted || idx === 5)) {
+                        ctx.beginPath();
+                        ctx.arc(ex, ey, electronRadius + 3.5, 0, Math.PI * 2);
+                        ctx.fillStyle = idx === 5 ? 'rgba(245, 158, 11, 0.25)' : 'rgba(56, 189, 248, 0.2)';
+                        ctx.fill();
+                    }
+                }
+            });
+
+            // Vẽ hào quang hạt nhân
+            const nucGlow = ctx.createRadialGradient(cx, cy, 2, cx, cy, 24);
+            nucGlow.addColorStop(0, 'rgba(239, 68, 68, 0.6)');
+            nucGlow.addColorStop(0.6, 'rgba(245, 158, 11, 0.2)');
+            nucGlow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+            ctx.beginPath();
+            ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+            ctx.fillStyle = nucGlow;
+            ctx.fill();
+
+            // Vẽ các hạt proton & neutron trong hạt nhân
+            nucleons.forEach(n => {
+                ctx.beginPath();
+                ctx.arc(cx + n.x * 0.85, cy + n.y * 0.85, 2.8, 0, Math.PI * 2);
+                ctx.fillStyle = n.isProton ? '#ef4444' : '#94a3b8';
+                ctx.fill();
+            });
+
+            // Nhãn Pb tại tâm
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Pb', cx, cy);
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        // Cho phép bấm trực tiếp lên quỹ đạo trên Canvas để chọn lớp
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const clickY = e.clientY - rect.top;
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const dist = Math.hypot(clickX - cx, clickY - cy);
+
+            const maxRadius = Math.min(cx, cy) - 18;
+            const innerStart = Math.max(26, maxRadius * 0.16);
+            const ringStep = (maxRadius - innerStart) / (shellsData.length - 1);
+
+            let closestIdx = -1;
+            let minDiff = 16; // Ngưỡng chạm 16px
+
+            shellsData.forEach((_, idx) => {
+                const r = innerStart + idx * ringStep;
+                const diff = Math.abs(dist - r);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closestIdx = idx;
+                }
+            });
+
+            selectShell(closestIdx === selectedShellIndex ? -1 : closestIdx);
+        });
+
+        // Điều khiển nút Tạm dừng / Tiếp tục
+        const toggleAnimBtn = document.getElementById('toggleAnimBtn');
+        const playPauseText = document.getElementById('playPauseText');
+        const resetShellBtn = document.getElementById('resetShellBtn');
+        const speedRange = document.getElementById('speedRange');
+        const speedValue = document.getElementById('speedValue');
+
+        toggleAnimBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playPauseText.textContent = isPlaying ? 'Tạm dừng' : 'Tiếp tục';
+            toggleAnimBtn.innerHTML = isPlaying 
+                ? `<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>`
+                : `<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>`;
+            lucide.createIcons();
+        });
+
+        resetShellBtn.addEventListener('click', () => {
+            selectShell(-1);
+        });
+
+        speedRange.addEventListener('input', (e) => {
+            speedMultiplier = parseFloat(e.target.value);
+            speedValue.textContent = speedMultiplier.toFixed(1) + 'x';
+        });
+
+        // Khởi chạy sau khi tải trang
+        window.onload = function () {
+            renderShellButtons();
+            resizeCanvas();
+            requestAnimationFrame(drawAtom);
+        };
+    </script>
+</body>
+</html>
